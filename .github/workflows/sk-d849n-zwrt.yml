@@ -1,4 +1,4 @@
-name: Build ZWRT Skyworth D849N (CMCC & CU)
+name: Build ZWRT Skyworth D849N CU
 
 on:
   workflow_dispatch:
@@ -71,9 +71,7 @@ jobs:
           cat > .config <<'EOF'
           CONFIG_TARGET_zte=y
           CONFIG_TARGET_zte_zx279133=y
-          CONFIG_TARGET_MULTI_PROFILE=y
           CONFIG_TARGET_zte_zx279133_DEVICE_skyworth_sk-d849n-cu=y
-          CONFIG_TARGET_zte_zx279133_DEVICE_skyworth_sk-d849n-cm=y
           CONFIG_PACKAGE_kmod-mt7915e=y
           CONFIG_PACKAGE_kmod-mt7916-firmware=y
           CONFIG_PACKAGE_wpad-openssl=y
@@ -101,7 +99,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.collect.outputs.tag }}
-          name: Skyworth D849N CMCC & CU ZWRT Firmware (${{ steps.collect.outputs.tag }})
+          name: Skyworth D849N CU ZWRT Firmware (${{ steps.collect.outputs.tag }})
           files: |
             release_files/*.bin
             release_files/*.itb
